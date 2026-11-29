@@ -2,7 +2,7 @@ import api from "./api"
 
 
 export const deleteAttendance = async (id:number) => {
-    const res = await api.delete(`/attendance/${id}`)
+    const res = await api.delete(`/attendance/${id}/`)
     return res
 }
 

@@ -9,6 +9,14 @@ export type AttendanceStatus =
 
 export type WorkingDayType = "FULL_DAY" | "HALF_DAY" | null;
 
+
+export interface AttendanceStatsResponse {
+  absent: number;
+  late_arrivals: number;
+  on_leave: number;
+  present: number;
+}
+
 export interface AttendanceRecord {
   id: number;
   employee_name: string;
@@ -38,4 +46,6 @@ export interface MyProfile {
   joining_date: string | null;
   employment_status: "ACTIVE" | "INACTIVE" | "TERMINATED" | null;
 }
+
+
 

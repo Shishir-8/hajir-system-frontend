@@ -1,6 +1,6 @@
 import { Column } from "@/components/common/table/generic-table";
 import { Badge } from "@/components/ui/badge";
-import { AttendanceRecord } from "@/constants/admin-type";
+import { AttendanceRecord } from "@/types/admin-type";
 import { CalendarDays } from "lucide-react";
 
 

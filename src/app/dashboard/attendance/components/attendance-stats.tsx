@@ -1,4 +1,5 @@
 import { StatCard } from "@/components/common/admin/stat-card";
+import { AttendanceStatsResponse } from "@/types/admin-type";
 import {
   Users,
   UserX,
@@ -7,43 +8,37 @@ import {
 } from "lucide-react";
 
 interface AttendanceStatsProps {
-  present: number;
-  absent: number;
-  late: number;
-  onLeave: number;
+ data: AttendanceStatsResponse 
 }
 
 export function AttendanceStats({
-  present,
-  absent,
-  late,
-  onLeave,
+data
 }: AttendanceStatsProps) {
   const stats = [
     {
       title: "Present Today",
-      value: present,
+      value: data.present,
       description: "Employees present",
       icon: Users,
       iconColor: "text-emerald-600",
     },
     {
       title: "Absent Today",
-      value: absent,
+      value: data.absent,
       description: "Employees absent",
       icon: UserX,
       iconColor: "text-red-600",
     },
     {
       title: "Late Today",
-      value: late,
+      value: data.late_arrivals,
       description: "Late arrivals",
       icon: Clock,
       iconColor: "text-amber-600",
     },
     {
       title: "On Leave Today",
-      value: onLeave,
+      value: data.on_leave,
       description: "Approved leave requests",
       icon: CalendarCheck,
       iconColor: "text-blue-600",

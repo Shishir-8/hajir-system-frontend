@@ -5,14 +5,18 @@ import { GenericTable } from "@/components/common/table/generic-table";
 import { attendanceColumns } from "./components/attendance-columns";
 import { useFetch } from "@/hooks/use-fetch";
 import { PaginatedResponse } from "@/types/common";
-import { AttendanceRecord } from "@/constants/admin-type";
+import { AttendanceRecord, AttendanceStatsResponse } from "@/types/admin-type";
 import { AttendanceStats } from "./components/attendance-stats";
-import AttendanceFilters from "./components/attendance-filters";
 
 export default function AttendancePage() {
   const { data, isPending, error } = useFetch<
     PaginatedResponse<AttendanceRecord>
   >(["attendance"], "/attendance/");
+
+  const { data: attendanceStats } = useFetch<AttendanceStatsResponse>(
+    ["attendance-stats"],
+    "/attendance/stats/",
+  );
 
   return (
     <main className="space-y-4 p-2">
@@ -21,10 +25,20 @@ export default function AttendancePage() {
         subTitle="Monitor and manage employee attendance records."
         url="/dashboard/attendance/create"
         buttonTitle="Add Attendance"
+        showSearch={true}
+        showFilter={true}
       />
 
-      <AttendanceStats present={216} absent={12} late={8} onLeave={12} />
-      <AttendanceFilters />
+      <AttendanceStats
+        data={
+          attendanceStats ?? {
+            absent: 0,
+            late_arrivals: 0,
+            on_leave: 0,
+            present: 0,
+          }
+        }
+      />
 
       {error ? (
         <h1 className="text-center">
@@ -36,7 +50,7 @@ export default function AttendancePage() {
           data={data?.results ?? []}
           loading={isPending}
           getRowKey={(row: AttendanceRecord) => row.id}
-          emptyMessage="No attendance records found."
+          emptyMessage={`No attendance found`}
         />
       )}
     </main>

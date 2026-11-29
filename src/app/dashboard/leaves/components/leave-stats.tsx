@@ -1,5 +1,6 @@
 
 import { StatCard } from "@/components/common/admin/stat-card";
+import { LeaveStatsResponse } from "@/types/leave";
 import {
   Files,
   Clock,
@@ -7,39 +8,41 @@ import {
   XCircle,
 } from "lucide-react";
 
+interface LeaveStatsProps {
+  data: LeaveStatsResponse
+}
 
-const leaveStats = [
+export function LeaveStats({data}: LeaveStatsProps) {
+  const leaveStats = [
   {
     title: "Total Requests",
-    value: 128,
+    value: data.total,
     description: "All leave requests",
     icon: Files,
     iconColor: "text-indigo-600",
   },
   {
     title: "Pending",
-    value: 12,
+    value: data.pending,
     description: "Awaiting approval",
     icon: Clock,
     iconColor: "text-amber-600",
   },
   {
     title: "Approved",
-    value: 96,
+    value: data.approved,
     description: "Successfully approved",
     icon: CheckCircle2,
     iconColor: "text-emerald-600",
   },
   {
     title: "Rejected",
-    value: 20,
+    value: data.rejected,
     description: "Rejected requests",
     icon: XCircle,
     iconColor: "text-rose-600",
   },
 ];
-
-export function LeaveStats() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {leaveStats.map((stat) => (

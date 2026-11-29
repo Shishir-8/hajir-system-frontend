@@ -10,6 +10,9 @@ import {
   Settings,
   DollarSign,
   type LucideIcon,
+  Wallet,
+  ShieldCheck,
+  Bell,
 } from "lucide-react";
 
 import { UserRole } from "@/types/role-permission";
@@ -24,6 +27,12 @@ export interface SidebarItem {
 export interface SidebarGroup {
   title: string;
   items: SidebarItem[];
+}
+
+export interface SettingsSidebarItem {
+  title: string;
+  url: string;
+  icon: LucideIcon;
 }
 
 export const sidebarData: SidebarGroup[] = [
@@ -96,5 +105,32 @@ export const sidebarData: SidebarGroup[] = [
         roles: [UserRole.MANAGER, UserRole.EMPLOYEE],
       },
     ],
+  },
+];
+
+
+
+
+
+export const settingsSidebarData: SettingsSidebarItem[] = [
+  {
+    title: "Attendance Settings",
+    url: "/dashboard/settings/attendance",
+    icon: Clock,
+  },
+  {
+    title: "Payroll Settings",
+    url: "/dashboard/settings/payroll",
+    icon: Wallet,
+  },
+  {
+    title: "Roles & Permissions",
+    url: "/dashboard/settings/roles",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Notifications",
+    url: "/dashboard/settings/notifications",
+    icon: Bell,
   },
 ];

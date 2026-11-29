@@ -5,7 +5,7 @@ import EmploymentInformation from "./components/employment-information";
 import ManageAccount from "./components/manage-account";
 import { useFetch } from "@/hooks/use-fetch";
 import { Spinner } from "@/components/ui/spinner";
-import { MyProfile } from "@/constants/admin-type";
+import { MyProfile } from "@/types/admin-type";
 
 
 export default function MyProfilePage() {

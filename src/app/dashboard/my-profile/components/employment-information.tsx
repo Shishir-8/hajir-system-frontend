@@ -1,7 +1,7 @@
 
 import { BriefcaseBusiness } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { MyProfile } from "@/constants/admin-type";
+import { MyProfile } from "@/types/admin-type";
 import { DetailItem } from "./detail-item";
 
 

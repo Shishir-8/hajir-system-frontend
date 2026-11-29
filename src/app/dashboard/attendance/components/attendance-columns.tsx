@@ -1,6 +1,6 @@
 import { Column } from "@/components/common/table/generic-table";
 import TableAction from "@/components/common/table/table-actions";
-import { AttendanceRecord, AttendanceStatus } from "@/constants/admin-type";
+import { AttendanceRecord, AttendanceStatus } from "@/types/admin-type";
 import { deleteAttendance } from "@/services/attendance-service";
 
 

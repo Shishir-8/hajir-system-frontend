@@ -9,7 +9,7 @@ import {
   LogOut,
   Timer,
 } from "lucide-react";
-import { AttendanceRecord } from "@/constants/admin-type";
+import { AttendanceRecord } from "@/types/admin-type";
 import { checkInApi, checkOutApi } from "@/services/attendance-service";
 import toast from "react-hot-toast";
 import { useMutation, useQueryClient } from "@tanstack/react-query";

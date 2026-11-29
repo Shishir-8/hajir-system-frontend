@@ -25,3 +25,10 @@ export interface Leave {
   status: LeaveStatus;
   appliedOn: string;
 }
+
+export interface LeaveStatsResponse {
+  pending: number;
+  approved: number;
+  rejected: number;
+  total: number;
+}

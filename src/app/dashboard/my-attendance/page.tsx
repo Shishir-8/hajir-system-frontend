@@ -4,8 +4,7 @@ import PageHeader from "@/components/common/header/page-header";
 import { GenericTable } from "@/components/common/table/generic-table";
 import { myAttendancecolumns } from "./components/my-attendance-columns";
 import { useFetch } from "@/hooks/use-fetch";
-import { AttendanceRecord } from "@/constants/admin-type";
-import AttendanceFilters from "@/components/common/filter/table-filter";
+import { AttendanceRecord } from "@/types/admin-type";
 import TodayAttendance from "./components/today-attendance";
 
 export default function MyAttendancePage() {
@@ -34,12 +33,12 @@ export default function MyAttendancePage() {
           </p>
         </div>
 
-        <AttendanceFilters
+        {/* <AttendanceFilters
           date=""
           onDateChange={() => {}}
           status="ALL"
           onStatusChange={() => {}}
-        />
+        /> */}
 
         <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
           <GenericTable
