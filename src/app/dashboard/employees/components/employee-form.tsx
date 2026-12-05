@@ -92,7 +92,7 @@ export default function EmployeeForm({ initialData }: EmployeeFormProps) {
           ? "Employee updated successfully!"
           : "Employee created successfully!"
       );
-
+      form.reset()
       router.push("/dashboard/employees");
     },
 

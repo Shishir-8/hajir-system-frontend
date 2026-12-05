@@ -57,7 +57,7 @@ const AdminDashboardPage = () => {
       {/* Recent Employees & Pending Leaves */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <RecentEmployees />
+          <RecentEmployees data={data?.recent_employees ?? []} />
         </div>
 
         <div className="lg:col-span-1">

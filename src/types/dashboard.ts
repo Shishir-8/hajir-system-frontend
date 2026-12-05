@@ -52,3 +52,11 @@ export interface IAttendanceDistributionProps {
     count: number;
   }[];
 }
+
+export interface IAdminRecentEmployees {
+    id: number;
+    name: string;
+    department: string;
+    designation: string;
+    joining_date: string;
+}
