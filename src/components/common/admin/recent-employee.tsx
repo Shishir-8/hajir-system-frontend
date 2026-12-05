@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
 import {
   Card,
   CardContent,
@@ -6,119 +8,79 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+
 import { Button } from "@/components/ui/button";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 
 const employees = [
   {
     id: 1,
     name: "John Smith",
-    email: "john@example.com",
     department: "Engineering",
     joiningDate: "Nov 08, 2026",
-    status: "ACTIVE",
   },
   {
     id: 2,
     name: "Sarah Johnson",
-    email: "sarah@example.com",
     department: "Human Resources",
     joiningDate: "Nov 07, 2026",
-    status: "ACTIVE",
   },
   {
     id: 3,
     name: "Michael Brown",
-    email: "michael@example.com",
     department: "Finance",
     joiningDate: "Nov 05, 2026",
-    status: "ACTIVE",
   },
   {
     id: 4,
     name: "Emily Davis",
-    email: "emily@example.com",
     department: "Marketing",
     joiningDate: "Nov 03, 2026",
-    status: "INACTIVE",
-  },
-  {
-    id: 5,
-    name: "David Wilson",
-    email: "david@example.com",
-    department: "Engineering",
-    joiningDate: "Nov 01, 2026",
-    status: "ACTIVE",
   },
 ];
 
 export function RecentEmployees() {
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between">
-        <div>
-          <CardTitle>Recently Added Employees</CardTitle>
-          <CardDescription>
-            The latest employees added to your organization.
+    <Card className="h-full shadow-none">
+      <CardHeader className="flex flex-row items-center justify-between gap-3 pb-3">
+        <div className="min-w-0 space-y-1">
+          <CardTitle className="text-base">Recent Employees</CardTitle>
+          <CardDescription className="text-xs">
+            Recently added to your organization
           </CardDescription>
         </div>
 
-        <Button variant="outline" size="sm">
-          <Link href="/employees">View All</Link>
-        </Button>
+        <Link
+          href="/dashboard/employees"
+          className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:bg-primary/10 hover:text-primary"
+        >
+          View all
+          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+        </Link>
       </CardHeader>
 
       <CardContent>
-        <div className="overflow-x-auto">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Employee</TableHead>
-                <TableHead>Department</TableHead>
-                <TableHead>Joining Date</TableHead>
-                <TableHead>Status</TableHead>
-              </TableRow>
-            </TableHeader>
+        <div className="space-y-4">
+          {employees.map((employee) => (
+            <div key={employee.id} className="flex items-center gap-3">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                {employee.name
+                  .split(" ")
+                  .map((name) => name[0])
+                  .join("")}
+              </div>
 
-            <TableBody>
-              {employees.map((employee) => (
-                <TableRow key={employee.id}>
-                  <TableCell>
-                    <div>
-                      <p className="font-medium">{employee.name}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {employee.email}
-                      </p>
-                    </div>
-                  </TableCell>
+              <div className="min-w-0 flex-1 space-y-1">
+                <p className="truncate text-sm font-medium">{employee.name}</p>
+                <p className="truncate text-xs text-muted-foreground">
+                  {employee.department}
+                </p>
+              </div>
 
-                  <TableCell>{employee.department}</TableCell>
-
-                  <TableCell>{employee.joiningDate}</TableCell>
-
-                  <TableCell>
-                    <Badge
-                      variant={
-                        employee.status === "ACTIVE"
-                          ? "default"
-                          : "secondary"
-                      }
-                    >
-                      {employee.status}
-                    </Badge>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              <span className="shrink-0 text-right text-xs text-muted-foreground">
+                {employee.joiningDate}
+              </span>
+            </div>
+          ))}
         </div>
       </CardContent>
     </Card>

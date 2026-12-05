@@ -75,12 +75,6 @@ export const sidebarData: SidebarGroup[] = [
         icon: DollarSign,
         roles: [UserRole.ADMIN, UserRole.MANAGER],
       },
-      {
-        title: "Settings",
-        url: "/dashboard/settings",
-        icon: Settings,
-        roles: [UserRole.ADMIN],
-      },
     ],
   },
   {
@@ -90,26 +84,34 @@ export const sidebarData: SidebarGroup[] = [
         title: "My Profile",
         url: "/dashboard/my-profile",
         icon: User,
-        roles: [UserRole.MANAGER, UserRole.EMPLOYEE],
+        roles: [UserRole.ADMIN, UserRole.MANAGER, UserRole.EMPLOYEE],
       },
       {
         title: "My Attendance",
         url: "/dashboard/my-attendance",
         icon: Clock,
-        roles: [UserRole.MANAGER, UserRole.EMPLOYEE],
+        roles: [UserRole.ADMIN, UserRole.MANAGER, UserRole.EMPLOYEE],
       },
       {
         title: "My Leaves",
         url: "/dashboard/my-leaves",
         icon: CalendarDays,
-        roles: [UserRole.MANAGER, UserRole.EMPLOYEE],
+        roles: [UserRole.ADMIN, UserRole.MANAGER, UserRole.EMPLOYEE],
+      },
+    ],
+  },
+  {
+    title: "System",
+    items: [
+      {
+        title: "Settings",
+        url: "/dashboard/settings",
+        icon: Settings,
+        roles: [UserRole.ADMIN],
       },
     ],
   },
 ];
-
-
-
 
 
 export const settingsSidebarData: SettingsSidebarItem[] = [

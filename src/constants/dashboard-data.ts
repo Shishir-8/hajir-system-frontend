@@ -1,68 +1,6 @@
 import { ChartConfig } from "@/components/ui/chart";
-import { Users, UserCheck, UserX, Clock, CalendarCheck, CalendarDays } from "lucide-react";
 
-export const adminStats = [
-  {
-    title: "Total Employees",
-    value: "120",
-    description: "Registered employees",
-    icon: Users,
-    iconColor: "text-indigo-600",
-  },
-  {
-    title: "Total Departments",
-    value: "12",
-    description: "Active departments",
-    icon: UserCheck,
-    iconColor: "text-blue-600",
-  },
-  {
-    title: "Absent Today",
-    value: "10",
-    description: "Employees absent today",
-    icon: UserX,
-    iconColor: "text-red-600",
-  },
-  {
-    title: "Total Leaves",
-    value: "5",
-    description: "Employees total leaves today",
-    icon: Clock,
-    iconColor: "text-amber-600",
-  },
 
-];
-
-export const employeeStats = [
-  {
-    title: "Total Attendance",
-    value: "22",
-    description: "Working days this month",
-    icon: CalendarCheck,
-    iconColor: "text-indigo-600",
-  },
-  {
-    title: "Present Days",
-    value: "20",
-    description: "Days attended this month",
-    icon: UserCheck,
-    iconColor: "text-emerald-600",
-  },
-  {
-    title: "Leave Balance",
-    value: "8",
-    description: "Available leave days",
-    icon: CalendarDays,
-    iconColor: "text-blue-600",
-  },
-  {
-    title: "Late Arrivals",
-    value: "2",
-    description: "Late check-ins this month",
-    icon: Clock,
-    iconColor: "text-amber-600",
-  },
-];
 
 
 export const recentAttendance = [
@@ -177,6 +115,7 @@ export const chartConfig = {
 
 
 import { Leave } from "../types/leave";
+import { CalendarCheck } from "lucide-react";
 
 export const mockLeaves: Leave[] = [
   {
