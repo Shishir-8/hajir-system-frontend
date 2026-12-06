@@ -2,7 +2,7 @@ import { LoginFormValues } from "@/schema/auth-schema";
 import { apiBase } from "./api-base";
 
 export const loginUser = async (data: LoginFormValues) => {
-  const res = await apiBase.post("auth/login/", data);
+  const res = await apiBase.post("/auth/login/", data);
   return res;
 };
 
@@ -20,7 +20,7 @@ export const logoutUser = async (token: string, accessToken: string) => {
 };
 
 export const forgotPassword = async (email: string) => {
-  const res = await apiBase.post("auth/forgot-password/", { email });
+  const res = await apiBase.post("/auth/forgot-password/", { email });
   return res;
 };
 
@@ -30,7 +30,7 @@ export const resetPassword = async (
   new_password: string,
   confirm_password: string,
 ) => {
-  const res = await apiBase.post("auth/reset-password/", {
+  const res = await apiBase.post("/auth/reset-password/", {
     uid,
     token,
     new_password,

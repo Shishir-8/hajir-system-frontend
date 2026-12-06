@@ -11,7 +11,6 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { logoutUser } from "@/services/auth-service";
 import { useAuthStore } from "@/store/auth-store";
-import { clear } from "console";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
@@ -36,7 +35,7 @@ const LogoutModal = ({ open, setOpen }: LogoutProps) => {
         toast.success('Logout successfull!')
         clearAuth()
         setOpen(false)
-        window.location.href = '/'
+        router.replace('/')
     } catch (error: any) {
         console.log(error?.message)
         toast.error(error?.message || "Failed to login!")
